@@ -2,20 +2,27 @@ using UnityEngine;
 
 public class OffsetScrolling : MonoBehaviour
 {
-    [SerializeField] private Renderer rend;
+    private Renderer rend;
+    private Material material;
     [SerializeField] private float scrollSpeed = 8f;
 
-    private Vector2 savedOffset;
-
-    void Start()
+    void Awake()
     {
-        rend.sharedMaterial.mainTexture.wrapMode = TextureWrapMode.Repeat;
+        rend = GetComponent<Renderer>();
+        material = rend.material;
     }
-    
+
     void Update()
     {
-        float x = Mathf.Repeat(Time.time * scrollSpeed, 1);
-        Vector2 offset = new Vector2(x, 0);
-        rend.sharedMaterial.SetTextureOffset("_MainTex", offset);
+        float y = Mathf.Repeat(Time.time * scrollSpeed, 1f);
+        material.mainTextureOffset = new Vector2(0f, y);
+    }
+
+    void OnDestroy()
+    {
+        if (material != null)
+        {
+            Destroy(material);
+        }
     }
 }

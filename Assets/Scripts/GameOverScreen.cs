@@ -1,14 +1,18 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class GameOverScreen : MonoBehaviour
 {
+    [SerializeField] private TextMeshProUGUI _scoreText;
     private InputHandler _inputHandler;
     
     private void OnEnable()
     {
         FirstTimeCheck.SetFirstTime(false);
         _inputHandler = FindAnyObjectByType<InputHandler>();
+        int finalScore = FindAnyObjectByType<ScoreCounter>().GetScore();
+        _scoreText.text = "Final Score: " + finalScore.ToString();
         StartCoroutine(PauseBeforeReset());
     }
 

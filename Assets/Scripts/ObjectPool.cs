@@ -4,6 +4,7 @@ using UnityEngine;
 public class ObjectPool : MonoBehaviour
 {
     [SerializeField] private Obstacle[] obstaclePrefabs;
+    [SerializeField] private GameObject playerExplosionPrefab;
     
     private List<Obstacle> obstacles = new List<Obstacle>();
 
@@ -50,5 +51,11 @@ public class ObjectPool : MonoBehaviour
         ob.gameObject.SetActive(false);
         obstacles.Add(ob);
         return ob;
+    }
+
+    public void SpawnPlayerExplosion(Vector3 position)
+    {
+        GameObject explosion = Instantiate(playerExplosionPrefab, position, Quaternion.identity);
+        Destroy(explosion, 2f);
     }
 }

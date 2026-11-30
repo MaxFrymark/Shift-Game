@@ -64,12 +64,13 @@ public class Player : MonoBehaviour
         if (collision.gameObject.CompareTag("Block"))
         {
             _gameOverScreen.SetActive(true);
+            FindAnyObjectByType<ObjectPool>().SpawnPlayerExplosion(transform.position);
             gameObject.SetActive(false);
         }
         else if (collision.gameObject.CompareTag("Gem"))
         {
             collision.gameObject.SetActive(false);
-            AudioSource.PlayClipAtPoint(_collisionSounds[0], Camera.main.transform.position);
+            AudioSource.PlayClipAtPoint(_collisionSounds[0], Camera.main.transform.position, 0.25f);
             _scoreCounter.IncreaseScore();
         }
     }

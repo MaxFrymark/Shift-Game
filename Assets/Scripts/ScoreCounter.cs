@@ -12,4 +12,9 @@ public class ScoreCounter : MonoBehaviour
         _score++;
         _scoreText.text = _score.ToString();
     }
+
+    public int GetScore()
+    {
+        return _score;
+    }
 }
